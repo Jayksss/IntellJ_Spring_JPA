@@ -32,8 +32,13 @@ public class BoardController {
     public String boardList(Model model) {
         model.addAttribute("list", boardService.boardList());
 
-        System.out.println(">>> " + boardService.boardList());
-
         return "boardList";
+    }
+
+    @GetMapping("/board/view") //localhost:8080/board/view?id=1
+    public String boardView(Model model, int id) {
+
+        model.addAttribute("board", boardService.boardView(id));
+        return "boardView";
     }
 }
