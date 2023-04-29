@@ -16,17 +16,17 @@ public class BoardController {
     @Autowired
     private BoardService boardService;
 
-    @GetMapping("/board/write")
-    public String boardWriteForm() {
+    @GetMapping("/board/writePage")
+    public String boardWritePage() {
 
-        return "boardwrite";
+        return "boardWrite";
     }
 
-    @PostMapping("/board/writepro")
-    public String boardWritePro(Board board) {
+    @PostMapping("/board/write")
+    public String write(Board board) {
         boardService.write(board);
 
-        return "";
+        return "redirect:/board/list";
     }
 
     @GetMapping("/board/list")
