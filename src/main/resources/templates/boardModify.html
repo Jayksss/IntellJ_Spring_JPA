@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlng:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>게시글 수정</title>
+    <style>
+        .layout {
+            width: 500px;
+            margin: 0 auto;
+            margin-top: 40px;
+        }
+
+        .layout input {
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 10px;
+        }
+
+        .layout textarea {
+            width: 100%;
+            min-height: 300px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <form th:action="@{/board/update/{id}(id = ${board.getId})}" method="post">
+        <input type="text" name="title" th:value="${board.getTitle}">
+        <textarea name="content" th:text="${board.getContent}"></textarea>
+        <button type="submit">수정</button>
+    </form>
+</div>
+</body>
+</html>

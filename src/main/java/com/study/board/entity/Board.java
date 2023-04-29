@@ -13,9 +13,9 @@ public class Board {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer ID;
+    private Integer id;
 
-    private String TITLE;
+    private String title;
 
-    private String CONTENT;
+    private String content;
 }

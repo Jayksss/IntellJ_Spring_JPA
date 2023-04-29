@@ -25,9 +25,9 @@
         </thead>
         <tbody>
         <tr th:each="board : ${list}">
-            <td th:text="${board.ID}">1</td>
+            <td th:text="${board.getId}">1</td>
             <td>
-                <a th:text="${board.TITLE}" th:href="@{/board/view(id=${board.ID})}">제목입니다.</a>
+                <a th:text="${board.getTitle}" th:href="@{/board/view(id=${board.getId})}">제목입니다.</a>
             </td>
         </tr>
         </tbody>
