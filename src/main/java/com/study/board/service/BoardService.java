@@ -27,4 +27,8 @@ public class BoardService {
     public Board boardView(int id) {
         return boardRepository.findById(id).get();
     }
+
+    public void boardDelete(int id ) {
+        boardRepository.deleteById(id);
+    }
 }
