@@ -23,10 +23,13 @@ public class BoardController {
     }
 
     @PostMapping("/board/write")
-    public String write(Board board) {
+    public String write(Board board, Model model) {
         boardService.write(board);
 
-        return "redirect:/board/list";
+        model.addAttribute("message", "글 작성이 완료되었습니다.");
+        model.addAttribute("searchUrl", "/board/list");
+
+        return "message";
     }
 
     @GetMapping("/board/list")

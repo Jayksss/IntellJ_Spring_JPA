@@ -28,7 +28,8 @@ public class BoardService {
         return boardRepository.findById(id).get();
     }
 
-    public void boardDelete(int id ) {
+    //글 삭제
+    public void boardDelete(int id) {
         boardRepository.deleteById(id);
     }
 }
