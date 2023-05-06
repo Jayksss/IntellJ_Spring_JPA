@@ -44,6 +44,11 @@ public class BoardService {
         return boardRepository.findAll(pageable);
     }
 
+    //글 검색
+    public Page<Board> boardSearchList(String keyword, Pageable pageable) {
+        return boardRepository.findByTitleContaining(keyword, pageable);
+    }
+
     //글 상세
     public Board boardView(int id) {
         return boardRepository.findById(id).get();

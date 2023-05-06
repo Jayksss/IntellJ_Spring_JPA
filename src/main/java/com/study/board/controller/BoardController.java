@@ -40,9 +40,19 @@ public class BoardController {
     }
 
     @GetMapping("/board/list")
-    public String boardList(Model model, @PageableDefault(page = 0, size = 10, sort = "id", direction = Sort.Direction.DESC) Pageable pageable) {
+    public String boardList(Model model, @PageableDefault(page = 0, size = 10, sort = "id", direction = Sort.Direction.DESC) Pageable pageable, String keyword) {
 
-        Page<Board> list = boardService.boardList(pageable);
+        Page<Board> list = null;
+
+        System.out.println("keyword >>> " + keyword);
+
+        if(keyword == null) {
+            list = boardService.boardList(pageable);
+            System.out.println("111 >>> " + list);
+        } else {
+            list = boardService.boardSearchList(keyword, pageable);
+            System.out.println("222 >>> " + list);
+        }
 
         //페이지 설정
         int nowPage = list.getPageable().getPageNumber() + 1;
