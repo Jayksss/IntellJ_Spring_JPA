@@ -1,4 +1,4 @@
-package com.study.board;
+package com.study.post;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

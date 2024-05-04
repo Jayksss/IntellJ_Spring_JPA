@@ -2,7 +2,7 @@
 <html lang="en" xml:th="http://www.thymleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>게시글 리스트 페이지</title>
+    <title>게시글 목록</title>
     <style>
         .layout {
             width: 500px;
@@ -15,7 +15,7 @@
 <body>
 <div class="layout">
     <table>
-        <a th:href="@{/board/writePage}">등록</a>
+        <a th:href="@{/post/writePage}">등록</a>
         <thead>
         <tr>
             <th>글번호</th>
@@ -24,20 +24,21 @@
 
         </thead>
         <tbody>
-        <tr th:each="board : ${list}">
-            <td th:text="${board.getId}">1</td>
+        <tr th:each="post, status : ${list}">
+<!--            <td th:text="${post.getPsId}">1</td>-->
+            <td th:text="${totalCount - (nowPage * 10) - status.index}"></td>
             <td>
-                <a th:text="${board.getTitle}" th:href="@{/board/view(id=${board.getId})}">제목입니다.</a>
+                <a th:text="${post.getPsTtl}" th:href="@{/post/view(psId=${post.getPsId})}">제목</a>
             </td>
         </tr>
         </tbody>
     </table>
 
     <th:block th:each="page : ${#numbers.sequence(startPage, endPage)}">
-        <a th:if="${page != nowPage}" th:href="@{/board/list(page = ${page - 1}, keyword = ${param.keyword})}" th:text="${page}"></a>
+        <a th:if="${page != nowPage}" th:href="@{/post/list(page = ${page - 1}, keyword = ${param.keyword})}" th:text="${page}"></a>
         <strong th:if="${page == nowPage}" th:text="${page}" style="color:red;"></strong>
     </th:block>
-    <form th:action="@{/board/list}" method="get">
+    <form th:action="@{/post/list}" method="get">
         <input type="text" name="keyword">
         <button type="submit">검색</button>
     </form>

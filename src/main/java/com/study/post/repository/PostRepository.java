@@ -1,13 +1,13 @@
-package com.study.board.repository;
+package com.study.post.repository;
 
-import com.study.board.entity.Board;
+import com.study.post.entity.Post;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface BoardRepository extends JpaRepository<Board, Integer> {
+public interface PostRepository extends JpaRepository<Post, Integer> {
 
-    Page<Board> findByTitleContaining(String keyword, Pageable pageable);
+    Page<Post> findByPsTtlContaining(String keyword, Pageable pageable);
 }

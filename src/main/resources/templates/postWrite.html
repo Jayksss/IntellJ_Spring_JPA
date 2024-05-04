@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>게시글 작성폼</title>
+    <title>게시글 등록</title>
     <style>
         .layout {
             width: 500px;
@@ -25,9 +25,10 @@
 </head>
 <body>
 <div class="layout">
-    <form action="/board/write" method="post" enctype="multipart/form-data">
-        <input type="text" name="title">
-        <textarea name="content"></textarea>
+    <form action="/post/write" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="bbsId" value="1"> <!-- 1: 공지사항 -->
+        <input type="text" name="psTtl">
+        <textarea name="psCntn"></textarea>
         <input type="file" name="file">
         <button type="submit">작성</button>
     </form>

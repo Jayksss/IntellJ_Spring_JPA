@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>게시글 상세</title>
+</head>
+<body>
+  <h1 th:text="${post.getPsTtl}">제목입니다.</h1>
+  <p th:text="${post.getPsCntn}">내용이 들어갈 부분입니다.</p>
+  <a th:href="@{${post.psAttcFlPt}}">다운받기</a>
+  <a th:href="@{/post/modify/{psId}(psId = ${post.getPsId})}">수정</a>
+  <a th:href="@{/post/delete(psId=${post.getPsId})}">삭제</a>
+</body>
+</html>
