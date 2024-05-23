@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xml:th="http://www.thymleaf.org">
+<link th:href="@{/bootstrap/css/bootstrap.css}" rel="stylesheet" />
+
 <head>
     <meta charset="UTF-8">
     <title>게시글 목록</title>
@@ -14,18 +16,16 @@
 </head>
 <body>
 <div class="layout">
-    <table>
-        <a th:href="@{/post/writePage}">등록</a>
+    <a class="btn btn-primary" th:href="@{/post/writePage}">등록</a>
+    <table class="table table-striped table-hover">
         <thead>
         <tr>
-            <th>글번호</th>
-            <th>제목</th>
+            <th scope="col">글번호</th>
+            <th scope="col">제목</th>
         </tr>
-
         </thead>
         <tbody>
-        <tr th:each="post, status : ${list}">
-<!--            <td th:text="${post.getPsId}">1</td>-->
+        <tr scope="row" th:each="post, status : ${list}">
             <td th:text="${totalCount - (nowPage * 10) - status.index}"></td>
             <td>
                 <a th:text="${post.getPsTtl}" th:href="@{/post/view(psId=${post.getPsId})}">제목</a>
@@ -35,12 +35,26 @@
     </table>
 
     <th:block th:each="page : ${#numbers.sequence(startPage, endPage)}">
-        <a th:if="${page != nowPage}" th:href="@{/post/list(page = ${page - 1}, keyword = ${param.keyword})}" th:text="${page}"></a>
-        <strong th:if="${page == nowPage}" th:text="${page}" style="color:red;"></strong>
+    <nav aria-label="...">
+        <ul class="pagination">
+            <li class="page-item disabled">
+                <a class="page-link">Previous</a>
+            </li>
+            <li class="page-item active" aria-current="page">
+                <a class="page-link" th:if="${page != nowPage}" th:href="@{/post/list(page = ${page - 1}, keyword = ${param.keyword})}" th:text="${page}"></a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="#">Next</a>
+            </li>
+        </ul>
+    </nav>
     </th:block>
+
     <form th:action="@{/post/list}" method="get">
-        <input type="text" name="keyword">
-        <button type="submit">검색</button>
+        <div class="input-group">
+            <input type="text" name="keyword" class="form-control" placeholder="검색어를 입력해주세요." aria-label="serach">
+            <button class="btn btn-outline-secondary" type="submit">검색</button>
+        </div>
     </form>
 </div>
 
